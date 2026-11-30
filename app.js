@@ -742,6 +742,7 @@ function applyRemoteCatalog(list) {
   if (!Array.isArray(list)) return false;
   remoteServers = list.map(normalizeServer);
   try { localStorage.setItem(STORAGE_REMOTE_CATALOG, JSON.stringify(list)); } catch (e) {}
+  renderHomeTopServers();
   if (activeView === "catalog") renderCatalog();
   return true;
 }
@@ -915,6 +916,7 @@ async function loadClickStats() {
     clickCounts = nextCounts;
     clickStatsLoaded = true;
     updateAllClickDisplays();
+    renderHomeTopServers();
     if (document.querySelector("#sort-filter").value === "most-played") renderCatalog();
     return true;
   } catch {
@@ -1035,6 +1037,21 @@ function preferredServers(servers) {
   });
 }
 
+function clickCountFor(id) {
+  return Number.isFinite(clickCounts[id]) ? clickCounts[id] : 0;
+}
+
+function topClickedServers(servers, limit = 4) {
+  return preferredServers(servers)
+    .sort((left, right) => clickCountFor(right.id) - clickCountFor(left.id))
+    .slice(0, limit);
+}
+
+function renderHomeTopServers() {
+  const element = document.querySelector("#home-server-grid");
+  if (element) renderGrid(element, topClickedServers(allServers(), 4));
+}
+
 function renderCatalog() {
   const query = document.querySelector("#server-search").value.trim().toLocaleLowerCase();
   const language = document.querySelector("#language-filter").value;
@@ -1057,11 +1074,7 @@ function renderCatalog() {
       (region === "all" || server.region === region);
   });
   if (document.querySelector("#sort-filter").value === "most-played") {
-    servers.sort((left, right) => {
-      const leftClicks = Number.isFinite(clickCounts[left.id]) ? clickCounts[left.id] : 0;
-      const rightClicks = Number.isFinite(clickCounts[right.id]) ? clickCounts[right.id] : 0;
-      return rightClicks - leftClicks;
-    });
+    servers.sort((left, right) => clickCountFor(right.id) - clickCountFor(left.id));
   }
   renderGrid(document.querySelector("#catalog-server-grid"), servers);
   const countUnit = {
@@ -1077,8 +1090,7 @@ function renderCatalog() {
 }
 
 function renderAll() {
-  const recommended = preferredServers(allServers());
-  renderGrid(document.querySelector("#home-server-grid"), recommended.slice(0, 4));
+  renderHomeTopServers();
   renderCatalog();
 
   const favoriteServers = allServers().filter((server) => favorites.has(server.id));
