@@ -1322,6 +1322,7 @@ function updateDownloadBanner() {
   const visible = wowbrowserReady && window.__wowbrowser?.native !== true && !downloadBannerDismissed;
   downloadBanner.hidden = !visible;
   document.body.classList.toggle("has-download-banner", visible);
+  document.querySelector("#download-card").hidden = window.__wowbrowser?.native === true;
 }
 
 function presentPendingUpdate() {

@@ -235,6 +235,13 @@ select option { background: #202126; color: var(--text); }
 body.has-download-banner { padding-bottom: 86px; }
 .download-banner { position: fixed; z-index: 30; right: 18px; bottom: 16px; left: 246px; display: flex; max-width: 900px; min-height: 62px; align-items: center; gap: 14px; padding: 10px 12px 10px 14px; margin: 0 auto; border: 1px solid #454036; border-radius: 10px; background: #1a1b20f7; box-shadow: 0 12px 40px #0009; backdrop-filter: blur(8px); }
 .download-banner[hidden] { display: none; }
+.download-card { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin: 0 0 28px; padding: 20px 22px; border: 1px solid #454036; border-radius: 12px; background: linear-gradient(135deg, #e7a94e1f, #1a1b20); }
+.download-card[hidden] { display: none; }
+.download-card-copy { min-width: 0; flex: 1 1 320px; }
+.download-card h2 { margin: 0 0 4px; color: #e8e5df; font-size: 18px; }
+.download-card p { margin: 0; color: #92929a; font-size: 11px; line-height: 1.5; }
+.download-card-actions { display: flex; flex: 0 1 auto; flex-wrap: wrap; gap: 8px; }
+.download-card-actions a { min-height: 40px; padding: 0 16px; font-size: 11px; text-decoration: none; }
 .download-banner-copy { display: flex; min-width: 0; flex: 1 1 auto; align-items: center; gap: 11px; }
 .download-banner-mark { display: flex; width: 34px; height: 34px; flex: 0 0 auto; align-items: center; justify-content: center; border: 1px solid #e7a94e55; border-radius: 9px; background: #e7a94e12; color: var(--accent-strong); font-size: 15px; font-weight: 800; }
 .download-banner-text { min-width: 0; }
